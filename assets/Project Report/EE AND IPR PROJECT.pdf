@@ -1,1 +1,615 @@
+% =====================================================================
+%  AutoDoc AI -- Business Plan Project
+%  Engineering Entrepreneurship & IPR (K25ICEST206)
+%  KMEA Engineering College (Autonomous), Aluva -- KTU
+%  Compile with: pdflatex (run twice for TOC/references)
+%  Put the college logo next to this file as  kmea_logo.png  (optional)
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
 
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{pifont}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+
+% ---------- Colours ----------
+\definecolor{accent}{HTML}{0B5C8E}
+\definecolor{softbg}{HTML}{EEF5FA}
+\definecolor{softgrey}{HTML}{F5F5F5}
+
+% ---------- Layout ----------
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.25em, topsep=0.3em}
+\setlist[itemize]{label=\textcolor{accent}{\textbullet}}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection.}{0.6em}{}[\vspace{-0.4em}\textcolor{accent}{\titlerule}]
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{accent}{\textbf{AutoDoc AI}}}
+\fancyhead[R]{\small Business Plan Project}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Handy boxes ----------
+\newtcolorbox{keyidea}[1][]{colback=softbg,colframe=accent,boxrule=0.6pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,fonttitle=\bfseries,#1}
+\newtcolorbox{notebox}{colback=softgrey,colframe=black!40,boxrule=0.4pt,arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt}
+
+\newcommand{\tick}{\textcolor{accent}{\ding{51}}}
+\newcommand{\rupee}{Rs.\,}
+
+\begin{document}
+
+% =====================================================================
+%  TITLE PAGE
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=2.5pt] ([shift={(1.4cm,-1.4cm)}]current page.north west)
+    rectangle ([shift={(-1.4cm,1.4cm)}]current page.south east);
+  \draw[line width=0.6pt] ([shift={(1.6cm,-1.6cm)}]current page.north west)
+    rectangle ([shift={(-1.6cm,1.6cm)}]current page.south east);
+\end{tikzpicture}
+\centering
+\vspace*{1.2cm}
+
+{\large A Business Plan Project on\par}
+\vspace{0.6cm}
+{\fontsize{26}{30}\selectfont\bfseries\color{accent} Automatic Documents Generator\par}
+\vspace{0.2cm}
+{\Huge\bfseries AutoDoc AI\par}
+\vspace{0.3cm}
+{\large\itshape Turning code into living, understandable documentation\par}
+
+\vspace{1.0cm}
+\begin{minipage}{0.8\textwidth}
+\centering
+\small\itshape
+We hereby declare that this business plan is an original work carried out by us
+and has not been submitted elsewhere.
+\end{minipage}
+
+\vspace{1.0cm}
+{\large\bfseries Submitted by\par}
+\vspace{0.3cm}
+\begin{tabular}{lr}
+  Mohammed Muneeb PT & (34)\\
+  Ahmed Nihal VM     & (6)\\
+  Alsabith TA        & (10)\\
+  Shamil Ahammed C   & (54)
+\end{tabular}
+
+\vspace{0.9cm}
+{\large\bfseries Submitted to\par}
+\vspace{0.2cm}
+Manjusha T S\par
+Course: Engineering Entrepreneurship \& IPR (K25ICEST206)\par
+Academic Period: 2025--2029
+
+\vfill
+\IfFileExists{kmea_logo.png}{\includegraphics[width=3cm]{kmea_logo.png}\par\vspace{0.3cm}}{}
+{\Large\bfseries C.H. Mohammed Koya\par}
+{\LARGE\bfseries\color{accent} KMEA Engineering College\par}
+{\small (Autonomous) \quad Approved by AICTE \quad Affiliated to KTU\par}
+{\small Accredited by NAAC \& NBA (ME, CE, EEE, EC, CSE)\par}
+{\small Kuzhivelippady, Edathala P.O., Kochi, Kerala -- 683561\par}
+\vspace{1.2cm}
+\end{titlepage}
+
+% =====================================================================
+%  TABLE OF CONTENTS
+% =====================================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =====================================================================
+\section{Executive Summary}
+% =====================================================================
+Every developer has opened an old repository, found a README that stopped being true
+two years ago, and quietly decided to read the source instead. \textbf{AutoDoc AI} is
+built to end that experience.
+
+AutoDoc AI is an AI-powered Software-as-a-Service (SaaS) platform that automatically
+creates, maintains, and explains technical documentation straight from source code and
+system architecture. Modern applications are built from microservices, APIs, cloud
+infrastructure, and machine-learning components, yet documentation is still written
+by hand, takes hours or days, and goes stale as soon as the code changes. AutoDoc AI
+closes that gap with an intelligent layer that continuously analyses a repository and
+keeps its documentation accurate, structured, and current.
+
+\subsection*{What the platform does}
+\begin{itemize}
+  \item \textbf{Automated repository analysis} -- reads codebases, dependencies, and
+        architecture patterns.
+  \item \textbf{Real-time documentation} -- produces READMEs, API references, and
+        system descriptions that update as the code evolves.
+  \item \textbf{Architecture visualisation} -- generates flowcharts, dependency graphs,
+        and service-interaction maps.
+  \item \textbf{AI system explainer} -- lets developers ask questions in plain English
+        and get answers grounded in the real code.
+\end{itemize}
+
+The result is less manual effort, faster onboarding, better collaboration, and
+documentation that never drifts away from the code it describes.
+
+\begin{keyidea}[title=Early market signal]
+A developer-focused poll showed strong appetite for the idea:
+\begin{itemize}
+  \item \textbf{53\%} of respondents were definitely interested in using such a tool;
+  \item \textbf{47\%} were conditionally interested, depending on output quality;
+  \item \textbf{0\%} preferred existing methods or rejected the idea.
+\end{itemize}
+Together, these responses suggest a real problem--solution fit worth building on.
+% TODO: add number of respondents (n) and where the poll was shared (e.g. LinkedIn).
+\end{keyidea}
+
+% =====================================================================
+\section{Problem Statement}
+% =====================================================================
+Software has become far more complex, but the way we document it has barely changed.
+Documentation remains one of the most neglected parts of the development lifecycle.
+
+\subsection{Key challenges}
+\begin{enumerate}
+  \item \textbf{Manual and time-consuming.} Developers write and maintain documents by
+        hand, often spending hours or even days that could have gone into building features.
+  \item \textbf{Rapid obsolescence.} Code changes constantly through updates, features,
+        and bug fixes, while documentation rarely keeps pace and soon becomes unreliable.
+  \item \textbf{Hard-to-understand systems.} New and existing team members struggle to
+        grasp architecture, workflows, and dependencies in large codebases.
+  \item \textbf{No link between code and docs.} Most workflows have no mechanism that
+        ties a code change to a documentation update, which leads to inconsistency and errors.
+  \item \textbf{Poor visualisation.} Microservice and API-driven systems have many
+        interacting parts, yet current tools rarely show these relationships through
+        clear, dynamic diagrams or data-flow maps.
+\end{enumerate}
+
+\subsection{Impact}
+\begin{itemize}
+  \item \textbf{Slower onboarding} -- newcomers need more time before they become productive.
+  \item \textbf{Weaker collaboration} -- teams depend on individuals who ``just know how it works''.
+  \item \textbf{Higher maintenance cost} -- debugging, updating, and scaling become harder and costlier.
+  \item \textbf{Knowledge silos} -- critical knowledge sits with a few senior developers, which is an organisational risk.
+  \item \textbf{Lower efficiency} -- developers spend their time decoding code instead of writing it.
+\end{itemize}
+
+% =====================================================================
+\section{Solution Overview}
+% =====================================================================
+AutoDoc AI acts as an \emph{AI Documentation Architect}. It connects to development
+environments and repositories, analyses the code continuously, and produces accurate,
+structured documentation that evolves alongside the project.
+
+\subsection{Core capabilities}
+\textbf{1. Automated repository analysis.}
+Using static code analysis, AutoDoc AI scans entire repositories and learns the project
+structure, dependencies, configuration files, and architectural patterns such as
+microservices, MVC, and layered designs. This gives the system deep context about the software.
+
+\textbf{2. Structured documentation generation.}
+From that analysis the platform generates clear, developer-friendly documents:
+\begin{itemize}
+  \item README files
+  \item API documentation
+  \item Module and function descriptions
+  \item Setup and configuration guides
+\end{itemize}
+
+\textbf{3. Architecture visualisation.}
+Complex logic is turned into intuitive visuals so developers and stakeholders can grasp
+a design without reading every file:
+\begin{itemize}
+  \item Flowcharts and data-flow diagrams
+  \item Dependency graphs
+  \item Service-interaction maps
+\end{itemize}
+
+\textbf{4. AI-powered system explainer.}
+Perhaps the most distinctive feature: developers can ask questions such as
+\emph{``How does the authentication system work?''} or
+\emph{``Which services interact with the payment module?''}
+and receive context-aware answers based on the actual code and architecture.
+
+\subsection{Key advantages}
+\begin{itemize}
+  \item Removes manual documentation effort
+  \item Keeps documentation synchronised with code changes
+  \item Simplifies understanding of complex systems
+  \item Improves collaboration across teams
+  \item Shortens onboarding time for new developers
+\end{itemize}
+
+% =====================================================================
+\section{Product Innovation}
+% =====================================================================
+AutoDoc AI is more than a documentation tool. We see it as the start of a new category:
+a \textbf{Development Intelligence System}. Conventional tools help you \emph{write} or
+\emph{organise} documentation; AutoDoc AI \emph{understands, interprets, and explains}
+the software itself.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.4cm, every node/.style={font=\bfseries\small},
+  box/.style={draw=accent,fill=softbg,rounded corners=3pt,minimum width=2.3cm,minimum height=0.9cm},
+  arr/.style={-{Stealth},thick,accent}]
+  \node[box] (a) {Code};
+  \node[box,right=of a] (b) {Context};
+  \node[box,right=of b] (c) {Architecture};
+  \node[box,right=of c] (d) {Knowledge};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\end{tikzpicture}\\[2pt]
+\small\itshape The core innovation: turning raw code into usable knowledge.
+\end{center}
+
+\subsection{What makes it different}
+\textbf{Code-to-architecture understanding.} The platform identifies structure, module
+relationships, and architectural patterns, so it can offer insight rather than surface-level summaries.
+
+\textbf{AI-generated system maps.} Dynamic service-interaction maps, dependency graphs,
+and workflow diagrams give a bird's-eye view that traditional tools rarely provide.
+
+\textbf{Natural-language explanations.} Instead of searching through files, a developer
+can ask ``How does this module work?'' or ``What happens during user authentication?''
+and get a readable answer, much like consulting a senior colleague.
+
+\textbf{Continuous documentation updates.} Integration with repositories and CI/CD
+pipelines keeps documentation in step with every change, solving the oldest problem in
+software documentation.
+
+\subsection{Impact and competitive edge}
+\begin{itemize}
+  \item Lowers cognitive load and bridges the gap between code and understanding
+  \item Speeds up onboarding and knowledge transfer
+  \item Existing tools mostly offer code suggestions or API docs, need manual setup, and lack system-level understanding
+  \item AutoDoc AI offers full system intelligence, real-time updates, and AI-driven explanations
+\end{itemize}
+
+% =====================================================================
+\section{Technical Architecture}
+% =====================================================================
+AutoDoc AI uses a modular, scalable, pipeline-based design. Each component has a single
+responsibility, which keeps the system flexible, maintainable, and fast.
+
+\subsection{System flow}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm,
+  box/.style={draw=accent,fill=softbg,rounded corners=3pt,minimum width=1.9cm,minimum height=0.9cm,align=center,font=\footnotesize\bfseries},
+  arr/.style={-{Stealth},thick,accent}]
+  \node[box] (u) {User};
+  \node[box,right=of u] (f) {Front-\\end};
+  \node[box,right=of f] (g) {API\\Gateway};
+  \node[box,right=of g] (q) {Queue\\System};
+  \node[box,below=0.9cm of u] (a) {Analysis\\Engine};
+  \node[box,right=of a] (l) {LLM\\Layer};
+  \node[box,right=of l] (o) {Docs \&\\Diagrams};
+  \draw[arr] (u)--(f); \draw[arr] (f)--(g); \draw[arr] (g)--(q);
+  \draw[arr] (q.south) |- ++(0,-0.45) -| (a.north);
+  \draw[arr] (a)--(l); \draw[arr] (l)--(o);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{User} submits a repository URL or project files.
+  \item \textbf{Frontend} offers a web UI or CLI.
+  \item \textbf{API Gateway} is the single entry point: requests, authentication, and routing.
+  \item \textbf{Queue System} (for example Celery with Redis) processes tasks asynchronously so large repositories do not block users.
+  \item \textbf{Analysis Engine} examines code structure and dependencies.
+  \item \textbf{LLM Layer} interprets the analysed data into insights and explanations.
+  \item \textbf{Output} is structured documentation plus visual diagrams.
+\end{itemize}
+
+\subsection{Core components}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.4cm}X@{}}
+\toprule
+Component & Role\\
+\midrule
+Ingestion Engine & Fetches repositories from GitHub/GitLab, reads files, configuration, and dependencies, and filters the relevant code. It is the system's entry point.\\
+Context Aggregator & Tokenises code and metadata, identifies entry points, modules, and APIs, and builds relationships so the AI receives clean, structured input.\\
+LLM Orchestrator & The ``brain'': talks to the Large Language Models, interprets logic and architecture, and generates explanations.\\
+Markdown Generator & Converts AI output into READMEs, API docs, and other developer-friendly Markdown.\\
+Visualisation Engine & Produces Mermaid.js diagrams, dependency graphs, architecture maps, and workflow views.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Performance add-ons}
+\begin{itemize}
+  \item \textbf{Caching layer} -- stores previous analyses to avoid repeated work and improve response time.
+  \item \textbf{Vector database (context memory)} -- stores embeddings of code and documentation for semantic search, which improves answer accuracy and gives the system memory.
+\end{itemize}
+
+\textbf{Architectural advantages:} scalable for enterprise repositories, modular and easy to upgrade, efficient through asynchronous processing and caching, and accurate by combining structured analysis with AI reasoning.
+
+% =====================================================================
+\section{Target Market}
+% =====================================================================
+\subsection{Primary market}
+\begin{itemize}
+  \item \textbf{Software companies} that need continuous documentation for maintenance, scaling, and teamwork.
+  \item \textbf{Startups} that lack dedicated documentation resources and want to stay focused on building.
+  \item \textbf{DevOps teams} documenting CI/CD pipelines, infrastructure, and deployment workflows.
+  \item \textbf{Enterprises} running complex distributed systems that need documentation for compliance, audits, and knowledge sharing.
+\end{itemize}
+
+\subsection{Secondary market}
+\begin{itemize}
+  \item \textbf{Freelancers} who want professional client documentation quickly.
+  \item \textbf{Students} who want to understand complex projects through AI explanations.
+  \item \textbf{Open-source developers} for whom documentation upkeep is a constant struggle and a barrier to adoption.
+\end{itemize}
+
+% =====================================================================
+\section{Market Opportunity}
+% =====================================================================
+\textbf{Industry trends}
+\begin{itemize}
+  \item Rapid growth of the developer-tools (DevTools) market
+  \item Wider adoption of microservices and distributed systems
+  \item Rising demand for AI-powered development tools
+\end{itemize}
+
+\textbf{The gap.} Systems keep getting more complex, but documentation practice has not
+kept up. Documentation automation is still unsolved at scale: existing tools cover narrow
+areas (API docs or static pages), need manual effort, and do not stay in sync with code.
+AutoDoc AI fills this gap with end-to-end, AI-driven automation.
+
+% =====================================================================
+\section{Market Validation}
+% =====================================================================
+We ran a targeted developer poll to test whether the problem is real. The main findings were:
+\begin{itemize}
+  \item Developers find documentation hard to maintain.
+  \item Microservices and distributed systems are the hardest to document.
+  \item Existing tools such as Swagger solve the problem only partially.
+\end{itemize}
+The takeaway is clear: demand for automated documentation exists, and current tools
+fall short.
+
+% =====================================================================
+\section{Business Model}
+% =====================================================================
+AutoDoc AI follows a tiered SaaS model.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Plan} & \textbf{Target users} & \textbf{Features} & \textbf{Price}\\
+\midrule
+Free    & Students \& individuals & Basic documentation & \rupee 0\\
+Pro     & Startups \& teams       & Advanced documentation and diagrams & \rupee 999/month\\
+Premium & Enterprises             & Full AI and enterprise features & Custom\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Pro features}
+\begin{itemize}
+  \item Private repository support
+  \item Recursive repository analysis
+  \item API documentation generation
+  \item Mermaid-based diagrams
+  \item CI/CD integration
+  \item AI-powered explanations
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Premium features}
+\begin{itemize}
+  \item Enterprise-level architecture mapping
+  \item AI fine-tuning for organisation-specific logic
+  \item Security audit documentation
+  \item On-premise deployment
+  \item Team collaboration and access control
+  \item Compliance and reporting tools
+\end{itemize}
+\end{minipage}
+
+% =====================================================================
+\section{Revenue Model}
+% =====================================================================
+Revenue comes from several streams, so growth does not depend on a single source:
+\begin{itemize}
+  \item Subscription plans (monthly and annual)
+  \item Enterprise licensing
+  \item API usage pricing
+  \item Custom solutions for enterprises
+\end{itemize}
+
+% =====================================================================
+\section{Competitive Analysis}
+% =====================================================================
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Competitor & Limitation\\
+\midrule
+GitHub Copilot & Focuses on code suggestions, not system documentation.\\
+Swagger        & Limited to API documentation.\\
+GitBook        & Largely static documentation that must be updated by hand.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{The AutoDoc AI advantage}
+\begin{itemize}
+  \item \tick\ Fully automated documentation
+  \item \tick\ Real-time updates with code changes
+  \item \tick\ Deep architecture understanding
+  \item \tick\ AI-driven explanations
+\end{itemize}
+
+% =====================================================================
+\section{Go-To-Market Strategy}
+% =====================================================================
+\begin{description}[leftmargin=1.2cm,style=nextline]
+  \item[\textcolor{accent}{Phase 1 -- Launch}] Release an open-source version on GitHub, reach developers and early adopters, and build community trust.
+  \item[\textcolor{accent}{Phase 2 -- Growth}] Promote through LinkedIn and developer communities, launch on Product Hunt, and gain visibility and traction.
+  \item[\textcolor{accent}{Phase 3 -- Scale}] Form enterprise partnerships, roll out paid SaaS subscriptions, and expand the API ecosystem.
+\end{description}
+
+% =====================================================================
+\section{Marketing Strategy}
+% =====================================================================
+Our approach is developer-first: earn trust by being useful before asking for money.
+\begin{itemize}
+  \item Content marketing on LinkedIn and blogs
+  \item YouTube demos and tutorials
+  \item Active engagement with the GitHub community
+  \item Case studies and real-world use cases
+\end{itemize}
+
+% =====================================================================
+\section{Prototype \& Validation}
+% =====================================================================
+A working prototype is already live:\\
+\href{https://autodoc-ai.lovable.app}{\texttt{https://autodoc-ai.lovable.app}}
+
+\begin{center}
+\IfFileExists{prototype.png}{\includegraphics[width=0.9\textwidth]{prototype.png}}{%
+\fbox{\parbox{0.85\textwidth}{\centering\vspace{2cm}\textit{Insert prototype screenshot (save as \texttt{prototype.png})}\vspace{2cm}}}}
+\end{center}
+
+\textbf{Validated features}
+\begin{itemize}
+  \item Functional user interface
+  \item Documentation generation
+  \item Architecture diagram creation
+\end{itemize}
+Together, these confirm the technical feasibility of the concept.
+
+% =====================================================================
+\section{Intellectual Property (IPR)}
+% =====================================================================
+\textbf{Protectable components}
+\begin{itemize}
+  \item AI orchestration pipeline
+  \item Architecture detection algorithms
+  \item Documentation generation logic
+\end{itemize}
+
+\textbf{IP strategy}
+\begin{itemize}
+  \item Copyright protection for the software
+  \item Trademark registration for the name ``AutoDoc AI''
+  \item Potential patent filings for future innovations
+\end{itemize}
+
+% =====================================================================
+\section{Risk Analysis}
+% =====================================================================
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+\toprule
+Risk & Mitigation\\
+\midrule
+AI inaccuracies       & A human validation layer reviews and corrects output.\\
+Complex logic handling & A hybrid approach combining AI with rule-based analysis.\\
+Market competition    & Strong differentiation and continuous innovation.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% =====================================================================
+\section{Financial Overview (Estimate)}
+% =====================================================================
+\textbf{Initial costs}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Item & Estimate\\
+\midrule
+Development & \rupee 50,000\\
+Cloud \& APIs & \rupee 20,000 per month\\
+Marketing & \rupee 10,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Revenue projections}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Year & Projected revenue\\
+\midrule
+Year 1 & \rupee 2--5 lakh\\
+Year 2 & \rupee 10--20 lakh\\
+Year 3 & \rupee 50+ lakh\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{notebox}
+\textbf{Sanity check.} At the Pro price of \rupee 999/month (about \rupee 11,988 per year),
+Year~1 revenue of \rupee 2--5 lakh corresponds to roughly 17--42 paying Pro subscriptions
+for a full year. Cloud and API cost of \rupee 20,000/month is about \rupee 2.4 lakh per year,
+so the first year is likely to be close to break-even. These figures are estimates and
+will be refined as real usage data comes in.
+\end{notebox}
+
+% =====================================================================
+\section{Future Roadmap}
+% =====================================================================
+\begin{description}[leftmargin=1.2cm,style=nextline]
+  \item[\textcolor{accent}{Short term}] Improve AI accuracy and support more programming languages.
+  \item[\textcolor{accent}{Mid term}] Real-time team collaboration and a plugin ecosystem.
+  \item[\textcolor{accent}{Long term}] An AI system advisor and automated architecture optimisation.
+\end{description}
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+AutoDoc AI tackles a real, validated, and costly problem in software development. It brings
+together strong market demand, a distinctive technical idea, and a scalable SaaS model.
+With careful execution, steady community building, and a focus on output quality, it has
+the potential to grow into a global developer-tools startup.
+
+% =====================================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+% =====================================================================
+\begin{itemize}
+  \item Developer survey (LinkedIn poll)
+  \item DevTools industry reports
+  \item Existing tools: GitHub, Swagger, GitBook
+\end{itemize}
+
+% =====================================================================
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+% =====================================================================
+\begin{itemize}
+  \item Prototype screenshots
+  \item System architecture diagrams
+  \item Survey and poll results
+\end{itemize}
+
+\end{document}
